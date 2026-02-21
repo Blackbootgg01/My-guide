@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل شعب الثالث ثانوي — تونس</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --gold: #f5c842;
+    --gold2: #e8a820;
+    --text: #e8edf5;
+    --muted: #7a8fa8;
+    --green: #22d3a5;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --orange: #fb923c;
+    --cyan: #22d3ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(245,200,66,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(96,165,250,0.05) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.01) 60px, rgba(255,255,255,0.01) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.01) 60px, rgba(255,255,255,0.01) 61px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: rgba(245,200,66,0.12);
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease;
+  }
+
+  .header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    animation: fadeDown 0.7s ease;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, var(--gold), var(--gold2), #ff9a3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 16px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  /* FILTER TABS */
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    animation: fadeDown 0.9s ease;
+  }
+
+  .filter-btn {
+    padding: 9px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gold);
+    color: #0a0e1a;
+    border-color: var(--gold);
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+    animation: cardIn 0.6s ease backwards;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .card.hidden {
+    display: none;
+  }
+
+  .card-header {
+    padding: 24px 24px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .card[data-stream="math"] .card-header::before { background: linear-gradient(135deg, #f5c842, #ff9a3c); }
+  .card[data-stream="science"] .card-header::before { background: linear-gradient(135deg, #22d3a5, #0891b2); }
+  .card[data-stream="tech"] .card-header::before { background: linear-gradient(135deg, #60a5fa, #6366f1); }
+  .card[data-stream="info"] .card-header::before { background: linear-gradient(135deg, #a78bfa, #ec4899); }
+  .card[data-stream="eco"] .card-header::before { background: linear-gradient(135deg, #fb923c, #f43f5e); }
+  .card[data-stream="letters"] .card-header::before { background: linear-gradient(135deg, #94a3b8, #64748b); }
+  .card[data-stream="sport"] .card-header::before { background: linear-gradient(135deg, #22d3ee, #0ea5e9); }
+
+  .card-rank {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .card-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .overall-badge {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    backdrop-filter: blur(4px);
+  }
+
+  .card-body {
+    padding: 20px 24px 24px;
+  }
+
+  /* RATINGS */
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .rating-item {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .rating-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rating-label .icon { font-size: 13px; }
+
+  .stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  .star {
+    font-size: 15px;
+    color: #2a3a55;
+    transition: color 0.2s;
+  }
+
+  .star.filled { color: var(--gold); }
+  .star.half { color: var(--gold); opacity: 0.5; }
+
+  /* PRO / CON */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .pro-col, .con-col {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .col-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .pro-col .col-title { color: var(--green); }
+  .con-col .col-title { color: var(--red); }
+
+  .pro-item, .con-item {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+    padding-right: 16px;
+    position: relative;
+    color: #c8d8e8;
+  }
+
+  .pro-item::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .con-item::before {
+    content: '✗';
+    position: absolute;
+    right: 0;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* CAREERS */
+  .careers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .career-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+  }
+
+  /* VERDICT */
+  .verdict {
+    background: var(--surface2);
+    border-right: 3px solid;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #a0b8d0;
+    line-height: 1.6;
+  }
+
+  .card[data-stream="math"] .verdict { border-color: var(--gold); }
+  .card[data-stream="science"] .verdict { border-color: var(--green); }
+  .card[data-stream="tech"] .verdict { border-color: var(--blue); }
+  .card[data-stream="info"] .verdict { border-color: var(--purple); }
+  .card[data-stream="eco"] .verdict { border-color: var(--orange); }
+  .card[data-stream="letters"] .verdict { border-color: var(--muted); }
+  .card[data-stream="sport"] .verdict { border-color: var(--cyan); }
+
+  /* LEGEND TABLE */
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+
+  .legend h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: var(--gold);
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .legend-stars { font-size: 14px; }
+  .legend-label { color: var(--muted); }
+
+  /* SUMMARY TABLE */
+  .summary-section {
+    margin-bottom: 50px;
+  }
+
+  .summary-section h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    background: var(--surface2);
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  th:first-child { text-align: right; }
+
+  td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  td:first-child {
+    text-align: right;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .stream-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stream-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.15s; }
+  .card:nth-child(3) { animation-delay: 0.2s; }
+  .card:nth-child(4) { animation-delay: 0.25s; }
+  .card:nth-child(5) { animation-delay: 0.3s; }
+  .card:nth-child(6) { animation-delay: 0.35s; }
+  .card:nth-child(7) { animation-delay: 0.4s; }
+
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .ratings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">📚 النظام التعليمي التونسي — باك 2026</div>
+    <h1>دليل شعب <span>الثالث ثانوي</span></h1>
+    <p>تقييم شامل ومقارنة دقيقة لكل شعبة من حيث الفرص والمستقبل والدخل</p>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterCards('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterCards('علمي', this)">الشعب العلمية</button>
+    <button class="filter-btn" onclick="filterCards('تقني', this)">التقنية والرقمية</button>
+    <button class="filter-btn" onclick="filterCards('إنساني', this)">الإنسانية</button>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <h2>📖 دليل التقييم بالنجوم</h2>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="legend-stars">⭐</span><span class="legend-label">ضعيف جداً</span></div>
+      <div class="legend-item"><span class="legend-stars">⭐⭐</span><span class="legend-label">ضعيف</span></div>
+      <div class="legend-item"><span class="legend-stars">⭐⭐⭐</span><span class="legend-label">متوسط</span></div>
+      <div class="legend-item"><span class="legend-stars">⭐⭐⭐⭐</span><span class="legend-label">جيد جداً</span></div>
+      <div class="legend-item"><span class="legend-stars">⭐⭐⭐⭐⭐</span><span class="legend-label">ممتاز / الأفضل</span></div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-grid" id="cardsGrid">
+
+    <!-- 1. MATH -->
+    <div class="card" data-stream="math" data-category="علمي">
+      <div class="card-header">
+        <span class="card-rank">🏆 #1 الأفضل</span>
+        <div class="overall-badge">9.2/10</div>
+        <span class="card-icon">📐</span>
+        <div class="card-title">رياضيات</div>
+        <div class="card-subtitle">Mathématiques · الأقوى والأصعب</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">تفتح كل الأبواب الجامعية</div>
+            <div class="pro-item">أعلى رواتب في السوق</div>
+            <div class="pro-item">مطلوبة في كل دول العالم</div>
+            <div class="pro-item">الهندسة والذكاء الاصطناعي</div>
+            <div class="pro-item">هجرة مضمونة لأوروبا وكندا</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">الأصعب دراسةً ومجهوداً</div>
+            <div class="con-item">تتطلب مستوى عالٍ في الرياضيات</div>
+            <div class="con-item">ضغط نفسي كبير</div>
+            <div class="con-item">أقل عدد مترشحين (صعبة)</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">مهندس</span>
+          <span class="career-tag">ذكاء اصطناعي</span>
+          <span class="career-tag">طبيب</span>
+          <span class="career-tag">مالية كمية</span>
+          <span class="career-tag">أكتواري</span>
+          <span class="career-tag">فيزياء</span>
+        </div>
+        <div class="verdict">
+          ⚡ للطالب الموهوب في الرياضيات: <strong>هذه الشعبة تغير حياته كلياً.</strong> الأجدر بها يصل لأعلى المستويات محلياً وعالمياً.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SCIENCE -->
+    <div class="card" data-stream="science" data-category="علمي">
+      <div class="card-header">
+        <span class="card-rank">🥈 #2</span>
+        <div class="overall-badge">8.8/10</div>
+        <span class="card-icon">🔬</span>
+        <div class="card-title">علوم تجريبية</div>
+        <div class="card-subtitle">Sciences Expérimentales · باب الطب</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star half">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">الباب الوحيد للطب والصيدلة</div>
+            <div class="pro-item">أطباء من أعلى رواتب العالم</div>
+            <div class="pro-item">استقرار وظيفي مضمون</div>
+            <div class="pro-item">مقبولة في الهندسة أيضاً</div>
+            <div class="pro-item">طلب كبير في أوروبا</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">الطب يتطلب 7+ سنوات دراسة</div>
+            <div class="con-item">منافسة شديدة على الطب</div>
+            <div class="con-item">تكاليف دراسية مرتفعة</div>
+            <div class="con-item">بدون الطب الفرص أقل بريقاً</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">طبيب</span>
+          <span class="career-tag">صيدلاني</span>
+          <span class="career-tag">طب أسنان</span>
+          <span class="career-tag">بيطري</span>
+          <span class="career-tag">بيوتكنولوجيا</span>
+          <span class="career-tag">مهندس</span>
+        </div>
+        <div class="verdict">
+          💊 للطالب الذي يحلم بالطب: <strong>هذه هي الطريق الوحيدة.</strong> الطب في تونس وأوروبا يعطي دخلاً وهيبةً مدى الحياة.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. INFO -->
+    <div class="card" data-stream="info" data-category="تقني">
+      <div class="card-header">
+        <span class="card-rank">🚀 #3 — شعبة المستقبل</span>
+        <div class="overall-badge">8.5/10</div>
+        <span class="card-icon">💻</span>
+        <div class="card-title">علوم إعلامية</div>
+        <div class="card-subtitle">Sciences Informatiques · الرقمي</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star half">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">أسرع قطاع نمو في العالم</div>
+            <div class="pro-item">عمل عن بُعد لشركات أوروبية</div>
+            <div class="pro-item">تونس مُصدِّر كبير لمهندسي IT</div>
+            <div class="pro-item">لا تحتاج هجرة للكسب جيداً</div>
+            <div class="pro-item">مطلوبة في كل القطاعات</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">تطور سريع يستوجب تعلماً مستمراً</div>
+            <div class="con-item">الذكاء الاصطناعي يهدد بعض المهن</div>
+            <div class="con-item">منافسة عالمية شديدة</div>
+            <div class="con-item">تحتاج شغف حقيقي بالتقنية</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">مطور برمجيات</span>
+          <span class="career-tag">ذكاء اصطناعي</span>
+          <span class="career-tag">أمن معلومات</span>
+          <span class="career-tag">تحليل بيانات</span>
+          <span class="career-tag">سحابة Cloud</span>
+        </div>
+        <div class="verdict">
+          🌐 للطالب الذي يحب الحاسوب والتقنية: <strong>هذا هو المستقبل.</strong> بعد 5 سنوات سيكون من أعلى المكتسبين في بيئته.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TECH -->
+    <div class="card" data-stream="tech" data-category="تقني">
+      <div class="card-header">
+        <span class="card-rank">⚙️ #4</span>
+        <div class="overall-badge">7.8/10</div>
+        <span class="card-icon">🔧</span>
+        <div class="card-title">علوم تقنية</div>
+        <div class="card-subtitle">Sciences Techniques · الهندسة</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">هندسة ميكانيكية وكهربائية ومدنية</div>
+            <div class="pro-item">مطلوبة في الصناعة التونسية</div>
+            <div class="pro-item">فرص عمل في الخليج وأوروبا</div>
+            <div class="pro-item">بنية تحتية = توظيف دائم</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">رواتب محلية أقل من الإعلامية</div>
+            <div class="con-item">بعض تخصصاتها مشبعة محلياً</div>
+            <div class="con-item">أبواب جامعية أضيق من رياضيات</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">مهندس ميكانيكي</span>
+          <span class="career-tag">مهندس كهرباء</span>
+          <span class="career-tag">مهندس مدني</span>
+          <span class="career-tag">ميكاترونيك</span>
+        </div>
+        <div class="verdict">
+          🏗️ للطالب العملي المحب للأشياء الملموسة: <strong>شعبة صلبة ذات مستقبل جيد</strong> خاصة إذا أكمل الهندسة.
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ECO -->
+    <div class="card" data-stream="eco" data-category="إنساني">
+      <div class="card-header">
+        <span class="card-rank">📊 #5</span>
+        <div class="overall-badge">6.0/10</div>
+        <span class="card-icon">📈</span>
+        <div class="card-title">اقتصاد وتصرف</div>
+        <div class="card-subtitle">Économie et Gestion · الأعمال</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">أسهل نسبياً من الشعب العلمية</div>
+            <div class="pro-item">تنوع في المهن التجارية</div>
+            <div class="pro-item">قابلة لريادة الأعمال</div>
+            <div class="pro-item">مطلوبة في القطاع الخاص</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">أكثر شعبة من حيث المترشحين (35%)</div>
+            <div class="con-item">سوق العمل لا يستوعب هذا العدد</div>
+            <div class="con-item">البطالة مرتفعة في خريجيها</div>
+            <div class="con-item">رواتب متواضعة عند البداية</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">محاسب</span>
+          <span class="career-tag">تسويق</span>
+          <span class="career-tag">موارد بشرية</span>
+          <span class="career-tag">تمويل</span>
+          <span class="career-tag">تجارة دولية</span>
+        </div>
+        <div class="verdict">
+          ⚠️ تحذير: هي الأسهل لكن الأكثر ازدحاماً. <strong>النجاح فيها يتطلب تميزاً حقيقياً</strong> أو اختصاصاً دقيقاً في الجامعة.
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. LETTERS -->
+    <div class="card" data-stream="letters" data-category="إنساني">
+      <div class="card-header">
+        <span class="card-rank">📖 #6</span>
+        <div class="overall-badge">4.5/10</div>
+        <span class="card-icon">✒️</span>
+        <div class="card-title">آداب</div>
+        <div class="card-subtitle">Lettres · الإنسانيات</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">الأسهل من حيث المحتوى</div>
+            <div class="pro-item">مناسبة لمحبي الأدب واللغات</div>
+            <div class="pro-item">الترجمة مهنة طلبها يرتفع</div>
+            <div class="pro-item">تؤهل للقانون والدبلوماسية</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">أعلى نسب بطالة في خريجيها</div>
+            <div class="con-item">رواتب ضعيفة جداً عند التخرج</div>
+            <div class="con-item">أبواب جامعية محدودة</div>
+            <div class="con-item">لا تؤهل للمهن التقنية</div>
+            <div class="con-item">ينظر إليها أحياناً بدونية</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">مدرس</span>
+          <span class="career-tag">مترجم</span>
+          <span class="career-tag">صحفي</span>
+          <span class="career-tag">محامٍ (مسار آخر)</span>
+          <span class="career-tag">دبلوماسي</span>
+        </div>
+        <div class="verdict">
+          📌 لا تُختار هذه الشعبة هروباً من الرياضيات. <strong>تُختار فقط لمن لديه شغف حقيقي</strong> بالأدب أو اللغات وخطة واضحة.
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. SPORT -->
+    <div class="card" data-stream="sport" data-category="إنساني">
+      <div class="card-header">
+        <span class="card-rank">🏃 #7</span>
+        <div class="overall-badge">5.0/10</div>
+        <span class="card-icon">⚽</span>
+        <div class="card-title">رياضة</div>
+        <div class="card-subtitle">Sport · تخصص رياضي</div>
+      </div>
+      <div class="card-body">
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">💰</span> الدخل والراتب</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🌍</span> فرص عمل عالمية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🏠</span> فرص عمل محلية</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🔒</span> الاستقرار الوظيفي</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">🎓</span> تنوع الجامعات</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+          <div class="rating-item">
+            <div class="rating-label"><span class="icon">😅</span> سهولة الدراسة</div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pros-cons">
+          <div class="pro-col">
+            <div class="col-title">✦ المميزات</div>
+            <div class="pro-item">للموهوب رياضياً فرص استثنائية</div>
+            <div class="pro-item">مدربون ومعلمو تربية بدنية</div>
+            <div class="pro-item">الاحتراف الرياضي إن كان موهوباً</div>
+          </div>
+          <div class="con-col">
+            <div class="col-title">✦ السلبيات</div>
+            <div class="con-item">أقل عدد مترشحين (1% فقط)</div>
+            <div class="con-item">فرص عمل محدودة جداً</div>
+            <div class="con-item">تتطلب مستوى رياضي عالٍ للقبول</div>
+            <div class="con-item">لا تؤهل إلا لتخصصات ضيقة</div>
+          </div>
+        </div>
+        <div class="careers">
+          <span class="career-tag">مدرب رياضي</span>
+          <span class="career-tag">مدرس تربية بدنية</span>
+          <span class="career-tag">رياضي محترف</span>
+          <span class="career-tag">علم الحركة</span>
+        </div>
+        <div class="verdict">
+          🏅 شعبة متخصصة جداً. <strong>تُختار فقط من قِبل الرياضي الموهوب</strong> الذي لديه مشروع رياضي واضح.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end cards-grid -->
+
+  <!-- OFFICIAL STATS 100% -->
+  <div class="summary-section">
+    <h2>📊 إحصائيات رسمية 100% — وزارة التربية التونسية · باك 2024</h2>
+    <div style="background:rgba(34,211,165,0.08);border:1px solid rgba(34,211,165,0.25);border-radius:12px;padding:14px 20px;margin-bottom:20px;font-size:13px;color:#a0c8b8;">
+      ✅ جميع الأرقام أدناه صادرة حرفياً عن <strong>وزيرة التربية سلوى العباسي</strong> في ندوة صحفية رسمية، ونشرتها وكالة الأنباء التونسية وBabnet وUltraTunisia وKapitalis بنفس الأرقام الحرفية. مصدر موثوق ومتعدد.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الشعبة</th>
+            <th>عدد المترشحين ✅</th>
+            <th>عدد الناجحين ✅</th>
+            <th>نسبة النجاح (دورتان) ✅</th>
+            <th>ترتيب النجاح</th>
+            <th>💰 الدخل</th>
+            <th>🌍 عمل عالمي</th>
+            <th>🏠 عمل محلي</th>
+            <th>🔒 الاستقرار</th>
+            <th>😅 السهولة</th>
+            <th>التقييم العام</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:rgba(245,200,66,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#f5c842"></div><strong>رياضيات</strong></div></td>
+            <td style="color:#f5c842;font-weight:800">8,061</td>
+            <td style="color:#f5c842;font-weight:700">6,585</td>
+            <td style="color:#f5c842;font-weight:800;font-size:15px">84.27% 🏆</td>
+            <td style="color:#f5c842;font-weight:700">#2 نجاحاً<br><span style="font-size:11px">#1 مهنياً</span></td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐</td>
+            <td style="color:#f5c842;font-weight:900;font-size:16px">9.2/10</td>
+          </tr>
+          <tr style="background:rgba(34,211,165,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#22d3a5"></div><strong>علوم تجريبية</strong></div></td>
+            <td style="font-weight:800">+28,000</td>
+            <td style="font-weight:700">14,523</td>
+            <td style="color:#22d3a5;font-weight:800;font-size:15px">54.31%</td>
+            <td style="color:#22d3a5">#6</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐</td>
+            <td style="color:#22d3a5;font-weight:900;font-size:16px">8.8/10</td>
+          </tr>
+          <tr style="background:rgba(167,139,250,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#a78bfa"></div><strong>علوم إعلامية</strong></div></td>
+            <td style="font-weight:800">+10,500</td>
+            <td style="font-weight:700">6,004</td>
+            <td style="color:#a78bfa;font-weight:800;font-size:15px">58.4%</td>
+            <td style="color:#a78bfa">#4</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐</td>
+            <td style="color:#a78bfa;font-weight:900;font-size:16px">8.5/10</td>
+          </tr>
+          <tr style="background:rgba(96,165,250,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#60a5fa"></div><strong>علوم تقنية</strong></div></td>
+            <td style="font-weight:800">~19,000</td>
+            <td style="font-weight:700">10,571</td>
+            <td style="color:#60a5fa;font-weight:800;font-size:15px">58.8%</td>
+            <td style="color:#60a5fa">#3</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐</td>
+            <td style="color:#60a5fa;font-weight:900;font-size:16px">7.8/10</td>
+          </tr>
+          <tr style="background:rgba(251,146,60,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#fb923c"></div><strong>اقتصاد وتصرف</strong></div></td>
+            <td style="color:#fb923c;font-weight:800">46,377 ⚠️</td>
+            <td style="font-weight:700">24,213</td>
+            <td style="color:#fb923c;font-weight:800;font-size:15px">54.82%</td>
+            <td style="color:#fb923c">#5</td>
+            <td>⭐⭐⭐</td>
+            <td>⭐⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td style="color:#fb923c;font-weight:900;font-size:16px">6.0/10</td>
+          </tr>
+          <tr style="background:rgba(248,113,113,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#94a3b8"></div><strong>آداب</strong></div></td>
+            <td style="font-weight:800">~27,000</td>
+            <td style="font-weight:700">11,249</td>
+            <td style="color:#f87171;font-weight:800;font-size:15px">44.33% 🔴</td>
+            <td style="color:#f87171">#7 الأدنى</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td style="color:#94a3b8;font-weight:900;font-size:16px">4.5/10</td>
+          </tr>
+          <tr style="background:rgba(34,211,238,0.04)">
+            <td><div class="stream-name"><div class="stream-dot" style="background:#22d3ee"></div><strong>رياضة</strong></div></td>
+            <td style="font-weight:800">1,426</td>
+            <td style="color:#22d3ee;font-weight:700">1,234</td>
+            <td style="color:#22d3ee;font-weight:800;font-size:15px">87.7% 🥇</td>
+            <td style="color:#22d3ee">#1 نجاحاً<br><span style="font-size:11px">#7 مهنياً</span></td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td style="color:#22d3ee;font-weight:900;font-size:16px">5.0/10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TRANSPARENCY BOX -->
+    <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:20px;margin-top:20px;">
+      <div style="font-size:13px;font-weight:800;color:#f5c842;margin-bottom:14px;">🔍 شفافية تامة: ما هو 100% وما هو تحليل</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="background:rgba(34,211,165,0.08);border-radius:8px;padding:12px;border-right:3px solid #22d3a5;">
+          <div style="font-size:12px;font-weight:700;color:#22d3a5;margin-bottom:8px;">✅ مؤكد 100% — مصدر رسمي</div>
+          <div style="font-size:12px;color:#a0c8b8;line-height:1.7;">
+            • عدد مترشحي رياضيات: <strong>8,061</strong><br>
+            • عدد مترشحي اقتصاد: <strong>46,377</strong><br>
+            • عدد مترشحي رياضة: <strong>1,426</strong><br>
+            • نسبة نجاح رياضيات: <strong>84.27%</strong><br>
+            • نسبة نجاح رياضة: <strong>87.7%</strong><br>
+            • نسبة نجاح آداب: <strong>44.33%</strong><br>
+            • نسبة نجاح اقتصاد: <strong>54.82%</strong><br>
+            • نسبة نجاح علوم تجريبية: <strong>54.31%</strong><br>
+            • نسبة نجاح علوم تقنية: <strong>58.8%</strong><br>
+            • نسبة نجاح علوم إعلامية: <strong>58.4%</strong><br>
+            • عدد ناجحي اقتصاد: <strong>24,213</strong><br>
+            • عدد ناجحي علوم تقنية: <strong>10,571</strong><br>
+            • عدد ناجحي آداب: <strong>11,249</strong><br>
+            • عدد ناجحي رياضة: <strong>1,234</strong><br>
+            • عدد ناجحي رياضيات: <strong>6,585</strong><br>
+            • عدد ناجحي علوم إعلامية: <strong>6,004</strong><br>
+            • عدد ناجحي علوم تجريبية: <strong>14,523</strong>
+          </div>
+        </div>
+        <div style="background:rgba(251,146,60,0.08);border-radius:8px;padding:12px;border-right:3px solid #fb923c;">
+          <div style="font-size:12px;font-weight:700;color:#fb923c;margin-bottom:8px;">⚠️ تقريبي — المصدر قال "حوالي"</div>
+          <div style="font-size:12px;color:#c8b0a0;line-height:1.7;">
+            • عدد مترشحي آداب: <strong>~27,000</strong><br>
+            &nbsp;&nbsp;(المصدر قال "قرابة 27 ألف")<br>
+            • عدد مترشحي علوم تقنية: <strong>~19,000</strong><br>
+            &nbsp;&nbsp;(المصدر قال "حوالي 19 ألفاً")<br>
+            • عدد مترشحي علوم تجريبية: <strong>+28,000</strong><br>
+            &nbsp;&nbsp;(المصدر قال "أكثر من 28 ألف")<br>
+            • عدد مترشحي علوم إعلامية: <strong>+10,500</strong><br>
+            &nbsp;&nbsp;(المصدر قال "تجاوز 10,500")<br><br>
+            <strong style="color:#fb923c">التقييمات بالنجوم:</strong><br>
+            تحليل مبني على سوق العمل<br>
+            المحلي والدولي — ليست أرقاماً رسمية
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHT BOX -->
+  <div style="background:linear-gradient(135deg,rgba(245,200,66,0.08),rgba(96,165,250,0.08));border:1px solid rgba(245,200,66,0.2);border-radius:16px;padding:28px;margin-bottom:40px;">
+    <h3 style="color:var(--gold);font-family:'Tajawal',sans-serif;font-size:20px;font-weight:800;margin-bottom:16px;">⚡ ملاحظات جوهرية من الأرقام الرسمية</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid var(--gold);">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">🏆 <strong style="color:var(--gold)">رياضيات:</strong> أعلى نسبة نجاح (84.27%) رغم أنها الأصعب — لأن من يختارها قوي أصلاً</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid #f87171;">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">⚠️ <strong style="color:#f87171">آداب:</strong> أدنى نسبة نجاح (44.33%) رغم أنها الأسهل — تحذير رسمي من وزيرة التربية نفسها</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid #fb923c;">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">📊 <strong style="color:#fb923c">اقتصاد وتصرف:</strong> 46,377 مترشح (33% من الكل) — ازدحام شديد يضعف فرص التوظيف</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid #22d3a5;">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">🔬 <strong style="color:#22d3a5">علوم تجريبية:</strong> نسبة نجاح 54.31% — الطب يتطلب ممتازاً، النجاح لا يكفي وحده</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid #a78bfa;">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">💻 <strong style="color:#a78bfa">علوم إعلامية:</strong> 10,500 مترشح فقط — قلة العرض + طلب عالمي كبير = فرصة ذهبية</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;border-right:3px solid #60a5fa;">
+        <div style="font-size:13px;color:#c8d8e8;line-height:1.6;">⚙️ <strong style="color:#60a5fa">علوم تقنية:</strong> 58.8% نجاح — نسبة جيدة تدل على تماسك الشعبة وجودتها</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    ✅ الأرقام الرسمية صادرة عن <strong>وزيرة التربية سلوى العباسي</strong> — باكالوريا دورة جوان 2024<br>
+    المصادر المتعددة: Babnet.net · UltraTunisia · Kapitalis · Tuniscope · DiawanFM<br>
+    ⚠️ التقييمات بالنجوم: تحليل مبني على سوق العمل — وليست أرقاماً رسمية
+  </div>
+
+</div>
+
+<script>
+  function filterCards(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
